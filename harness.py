@@ -92,7 +92,7 @@ ENGINEER_NOTE = NOTE + (
     " assumption or unresolved ambiguity."
 )
 DELIVERABLE_RE = re.compile(
-    r"/[A-Za-z0-9_./-]+\.(?:zip|docx|xlsx|pdf|ifc|dxf|md|py|csv|json|doc|xls)",
+    r"(?<![\w./-])/[A-Za-z0-9_./-]+\.(?:zip|docx|xlsx|pdf|ifc|dxf|md|py|csv|json|doc|xls)",
     re.IGNORECASE,
 )
 
