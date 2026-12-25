@@ -36,6 +36,8 @@ import asyncio
 import json
 import os
 import pathlib
+import re
+import shlex
 import shutil
 import subprocess
 import tempfile
@@ -47,10 +49,15 @@ HERE = pathlib.Path(__file__).resolve().parent
 # npm ci, from package-lock.json
 PI = shutil.which("pi") or str(HERE / "node_modules" / ".bin" / "pi")
 # pi's --thinking level: off, minimal, low, medium, high, xhigh or max
-THINKING = "max"
+THINKING = os.environ.get("PLE_THINKING", "max")
 # stop pi this long before the deadline (less on short tasks) so its answer
 # arrives
-STOP_BEFORE_SEC = 90
+STOP_BEFORE_SEC = int(os.environ.get("PLE_STOP_BEFORE_SEC", "90"))
+# controlled improvement switch: 1 (default) enables the engineer protocol
+# prompt, the deterministic deliverable guard, and the empty-reply retry; 0
+# reproduces the original template behaviour for ablations.
+IMPROVE = os.environ.get("PLE_IMPROVEMENTS", "1") != "0"
+MAX_REPAIRS = int(os.environ.get("PLE_MAX_REPAIRS", "1"))
 CATALOG_TIMEOUT_SEC = 30
 # Request features the Google Cloud route for Claude refuses. pi leaves them
 # out, and the Anthropic API works without them too.
@@ -70,6 +77,65 @@ NOTE = (
     " check what you wrote. When you are done, reply with a short summary of"
     " what you delivered and where."
 )
+ENGINEER_NOTE = NOTE + (
+    "\n\nWork like a licensed engineer:"
+    "\n1. Read the whole instruction and every document it references before"
+    " computing. Note the exact deliverable paths, file formats, units, and"
+    " which document revision governs."
+    "\n2. Write a complete first version of every deliverable to the exact"
+    " paths early, then refine it in place."
+    "\n3. Before you finish, run a script that verifies every deliverable"
+    " exists and opens in its format, recomputes the key numbers independently"
+    " from the source data, and checks units and sign conventions. Fix any"
+    " failure and rerun."
+    "\n4. End with a short summary listing each deliverable path and any"
+    " assumption or unresolved ambiguity."
+)
+DELIVERABLE_RE = re.compile(
+    r"/[A-Za-z0-9_./-]+\.(?:zip|docx|xlsx|pdf|ifc|dxf|md|py|csv|json|doc|xls)",
+    re.IGNORECASE,
+)
+
+
+def deliverable_paths(instruction: str) -> list[str]:
+  """Extracts absolute deliverable paths named in the task instruction."""
+  seen: list[str] = []
+  for match in DELIVERABLE_RE.finditer(instruction):
+    path = match.group(0).rstrip(".,;)")
+    if path not in seen:
+      seen.append(path)
+  return seen[:20]
+
+
+async def missing_deliverables(
+    session: taskbridge.Session, instruction: str, marker: str
+) -> list[str]:
+  """Returns deliverables the instruction names that are absent or empty.
+
+  Falls back to counting files created under the workdir since `marker` when
+  the instruction names no absolute path.
+  """
+  paths = deliverable_paths(instruction)
+  try:
+    if paths:
+      checks = "; ".join(
+          f"[ -s {shlex.quote(p)} ] && echo OK || echo MISSING"
+          for p in paths
+      )
+      result = await session.exec(checks, timeout_sec=60)
+      lines = (result.get("output") or "").split()
+      return [p for p, status in zip(paths, lines) if status != "OK"]
+    workdir = shlex.quote(session.workdir)
+    result = await session.exec(
+        f"find {workdir} -xdev -type f -newer {shlex.quote(marker)}"
+        " ! -path '*/.git/*' ! -path '*/__pycache__/*' ! -path '*/.cache/*'"
+        " 2>/dev/null | head -5",
+        timeout_sec=60,
+    )
+    return [] if (result.get("output") or "").strip() else ["<no new files>"]
+  except Exception as exc:  # pylint: disable=broad-exception-caught
+    await session.log(f"harness: deliverable check failed: {exc}")
+    return []
 
 
 def provider() -> tuple[str, dict[str, Any]]:
@@ -226,9 +292,9 @@ class Run:
 async def solve(session: taskbridge.Session) -> str:
   """Runs Pi on a single task and returns the final response.
 
-  Creates an isolated temporary agent home, configures tools and MCP servers to
-  communicate through `taskbridge.Relay`, and feeds the task instruction on
-  standard input.
+  With PLE_IMPROVEMENTS enabled, adds the engineer-protocol prompt, retries a
+  run that produced no assistant reply, and runs one repair pass if the
+  instruction's named deliverables are still missing or empty when Pi ends.
 
   Args:
     session: Active task session.
@@ -239,6 +305,12 @@ async def solve(session: taskbridge.Session) -> str:
   Raises:
     RuntimeError: If Pi exits before the model produces any assistant reply.
   """
+  marker = "/tmp/.ple_start"
+  if IMPROVE:
+    try:
+      await session.exec(f"touch {marker}", timeout_sec=30)
+    except Exception:  # pylint: disable=broad-exception-caught
+      pass
   with tempfile.TemporaryDirectory(
       prefix="pi-",
       dir=os.environ.get("HOME") or None,
@@ -282,20 +354,71 @@ async def solve(session: taskbridge.Session) -> str:
           "--thinking",
           THINKING,
           "--append-system-prompt",
-          NOTE.format(workdir=session.workdir),
+          (ENGINEER_NOTE if IMPROVE else NOTE).format(workdir=session.workdir),
       ]
-      run = Run(session, model)
-      done = await taskbridge.run_process(
-          argv,
-          session,
-          env=env,
-          cwd=str(work),
-          on_line=run.on_line,
-          stdin=session.instruction.encode(),
-          stop_before_sec=STOP_BEFORE_SEC,
-          log_prefix="pi: ",
-      )
-  if not run.replies:
+
+      async def run_once(prompt: str, stop: float) -> tuple[Run, Any]:
+        run = Run(session, model)
+        finished = await taskbridge.run_process(
+            argv,
+            session,
+            env=env,
+            cwd=str(work),
+            on_line=run.on_line,
+            stdin=prompt.encode(),
+            stop_before_sec=stop,
+            log_prefix="pi: ",
+        )
+        return run, finished
+
+      run, done = await run_once(session.instruction, STOP_BEFORE_SEC)
+      any_replies = run.replies > 0
+      # Retry once if the model never answered (transient endpoint error).
+      if (
+          IMPROVE
+          and not any_replies
+          and not done.stopped
+          and (session.time_left() or 0) > 300
+      ):
+        await session.log(
+            "harness: pi exited without an assistant reply; retrying once"
+        )
+        run, done = await run_once(session.instruction, STOP_BEFORE_SEC)
+        any_replies = run.replies > 0
+
+      # Deterministic deliverable guard: if named deliverables are missing or
+      # empty after the run, give Pi one repair pass.
+      repairs = 0
+      while (
+          IMPROVE
+          and repairs < MAX_REPAIRS
+          and not done.stopped
+          and (session.time_left() or 0) > 420
+      ):
+        missing = await missing_deliverables(
+            session, session.instruction, marker
+        )
+        if not missing:
+          break
+        repairs += 1
+        await session.log(
+            "harness: repair pass "
+            f"{repairs} for missing deliverables: {', '.join(missing)[:500]}"
+        )
+        repair_prompt = (
+            session.instruction
+            + "\n\n[HARNESS NOTICE] Your earlier attempt on this task ended"
+            " with these required deliverables missing or empty: "
+            + ", ".join(missing)
+            + ". The task is not finished. Create or repair them now at the"
+            " exact paths and formats the instruction requires, verify them,"
+            " and reply with a short summary of what you delivered."
+        )
+        run, done = await run_once(repair_prompt, STOP_BEFORE_SEC)
+        if not run.replies:
+          break
+        any_replies = True
+  if not any_replies:
     raise RuntimeError(
         f"pi exited with {done.code} before the model answered:"
         f" {done.stderr[-2000:]}"
