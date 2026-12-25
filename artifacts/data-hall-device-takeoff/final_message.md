@@ -1,0 +1,1 @@
+A272/B288 are the F5 sunburst (dashed radial rays), not F4. F4 (area ~406) matches legend F4 at 0.85. Let me check why F5 wasn't detected — compare legend F5 with plan F5.

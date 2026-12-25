@@ -1,0 +1,8 @@
+Delivered `output/submission.zip` containing `conveyance_study.xlsx` and `conveyance_study_report.md` at the zip root.
+
+Summary:
+- **Workbook**: all 11 template sheets with exact headers — Items (7), Alternatives (34 = all required types per item), Takeoff (2,120 priced lines), Segments (56), Structures (23), Pulls (23), LaborRates, EquipmentRates, Markups, Register (44 requirements), Findings (8 document errors/inconsistencies).
+- **Live formulas**: Alternatives `direct_cost_usd`→`cost_per_lf_usd` and LaborRates `loaded_rate_usd` are formulas; Alternatives labor/equipment/material/subcontract roll up via `SUMIFS` from Takeoff.
+- **Recommendations**: C01–C04 and C07 → `CEDB`; C05 → `RMC`; C06 → `OH` (overhead outside the industrial area, with underground CE risers and HDD crossing under Mission Drive/W-12).
+- **Design basis**: governing ampacity from TD-15AL-133 tables at nearest-boring thermal resistivity and 25 °C earth ambient (40 °C for building/overhead), short-circuit minimum 250 kcmil, duct/HDD crossings under roads and channel, tree TPZ avoidance, manhole spacing/locating, pulling calculations, and RFP 3.6 roll-up (JOOH 9.5%, HOOH 4.5%, weighted-guidelines profit 7.9494%, effective bond 1.2377%, escalation 1.019388, contingency 5%, SIOH 5.7%, ACF 1.0).
+- **Key assumptions/ambiguities noted**: used CA20260022 Modification 5 per 29 CFR 1.6(c)(2)(ii)(A); used approved cable submittal 600 lb/ft SWBP; used PDS Rev D F1 640 A; used SUE W-12 depth 56 in; used boring-log soil classification (Type C at B-7/B-10); applied no MILCON ACF per UFS 3-701-01 4-1.1; Mod 5 electrician rate conflict with Mod 2 reported in Findings.
