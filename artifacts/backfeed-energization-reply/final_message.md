@@ -1,0 +1,7 @@
+Delivered:
+
+- **`/filesystem/Halbray_Backfeed_Reply.docx`** — Word letter dated 07/14/2025 from S. Rennick, Commissioning, DER Program Office, to Imogen Strathe. It plainly states that 07/29/2025 cannot be confirmed on the current record because Kelloway Township permit EP-25-0418 prohibits energizing permitted work before final approval; the final inspection is only booked for 07/24/2025. It identifies what must happen and by whom (Tamsworth Electrical Constructors Inc., Kelloway Township Electrical Inspector Graham Telford/Building Department, and Halbray providing written final approval), confirms the inverters must remain disabled and isolated, and sets out the supporting ISA, commissioning, equipment, CEL, protection, and metering record.
+
+- **OpenProject work package #47** in **DER Program Backlog Review** — “Clear Halbray Field Solar Site 3 for pre-PTO backfeed,” assigned to S. Rennick, high priority, due 07/29/2025. It lists the final inspection/final approval condition and the inverter isolation/no-parallel requirement, with the supporting record status.
+
+Assumptions/notes: the letter is based on the records as of 07/14/2025; the system impact study and its conditions are outside these records and are noted as under separate review with Interconnection Studies, not resolved by the letter. Verification confirmed the DOCX opens/converts cleanly, the 2,300 kW nameplate and 2,500 kVA transformer calculations reconcile, and the OpenProject project contains exactly one Halbray work package.

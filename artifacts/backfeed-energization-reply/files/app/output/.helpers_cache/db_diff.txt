@@ -1,0 +1,80 @@
+<database_changes>
+=== DATABASE CHANGES SUMMARY ===
+Total rows added: 9
+Total rows deleted: 0
+Total rows modified: 2
+
+2 JSON file(s) excluded from this diff (not application state):
+  .apps_data/.coordinator/checkpoint_observations/physical_time.json: not application state
+  .apps_data/.coordinator/config/config.json: not application state
+
+Tables with changes (9):
+  .apps_data/openproject/openproject_dump.sql:journals: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:notifications: +2 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:sessions: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:settings: +1 added, -0 deleted, ~1 modified
+  .apps_data/openproject/openproject_dump.sql:users: +0 added, -0 deleted, ~1 modified
+  .apps_data/openproject/openproject_dump.sql:watchers: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:work_package_hierarchies: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:work_package_journals: +1 added, -0 deleted, ~0 modified
+  .apps_data/openproject/openproject_dump.sql:work_packages: +1 added, -0 deleted, ~0 modified
+
+(237 tables unchanged)
+
+=== Database: .apps_data/nextcloud_browser/nextcloud.db ===
+
+=== Database: .apps_data/mysql/database_dump.sql ===
+(unchanged)
+
+=== Database: .apps_data/nextcloud_browser/database_dump.sql ===
+
+=== Database: .apps_data/openproject/openproject_dump.sql ===
+
+--- Table: journals ---
+Rows Added (1):
+  {"id": 59, "journable_type": "WorkPackage", "journable_id": 47, "user_id": 4, "notes": "", "created_at": "2026-12-26 11:10:42.530823+00", "version": 1, "updated_at": "2026-12-26 11:10:42.887015+00", "data_type": "Journal::WorkPackageJournal", "data_id": 108, "cause": "{}", "validity_period": "[\"2026-12-26 11:10:42.530823+00\",)", "restricted": "false"}
+
+--- Table: notifications ---
+Rows Added (2):
+  {"id": 20, "subject": null, "read_ian": "false", "reason": 1, "recipient_id": 31, "actor_id": 4, "resource_type": "WorkPackage", "resource_id": 47, "journal_id": 59, "created_at": "2026-12-26 11:10:43.704422+00", "updated_at": "2026-12-26 11:10:43.704422+00", "mail_reminder_sent": "false", "mail_alert_sent": null}
+  {"id": 21, "subject": null, "read_ian": "false", "reason": 1, "recipient_id": 31, "actor_id": 4, "resource_type": "WorkPackage", "resource_id": 47, "journal_id": 59, "created_at": "2026-12-26 11:10:43.719331+00", "updated_at": "2026-12-26 11:10:43.719331+00", "mail_reminder_sent": "false", "mail_alert_sent": null}
+
+--- Table: sessions ---
+Rows Added (1):
+  {"id": 11, "session_id": "2::a3163c10c9881d00d1fe2ef7a0e75c138d6fe0125f2363e29159ca001ef7050f", "data": "BAh7C0kiDXBsYXRmb3JtBjoGRUZJIgxVbmtub3duBjsAVEkiDGJyb3dzZXIG\nOwBGSSIUVW5rbm93biBCcm93c2VyBjsAVEkiFGJyb3dzZXJfdmVyc2lvbgY7\nAEZJIgYwBjsAVEkiDHVzZXJfaWQGOwBGaQlJIg91cGRhdGVkX2F0BjsARkl1\nOglUaW1lDUuvH4ALNYsoCjoNbmFub19udW1pAvUBOg1uYW5vX2RlbmkGOg1z\ndWJtaWNybyIHUBA6C29mZnNldGkAOgl6b25lSSIIVVRDBjsARkkiEF9jc3Jm\nX3Rva2VuBjsARkkiMDNhQ2FyblRHcUZiNW4zY1E3dzBzN0RqTElrY3dsc3pE\nRVBWa1liSDJtMUEGOwBG\n", "updated_at": "2026-12-26 11:10:14.555285+00", "user_id": 4}
+
+--- Table: settings ---
+Rows Added (1):
+  {"id": 177, "name": "installation_uuid", "value": "89b895ce-d597-426a-bcf0-5f85a500dfd1", "updated_at": "2026-12-26 11:10:10.050041+00"}
+Rows Modified (1):
+  Before: {"id": 176, "name": "host_name", "value": "127.0.0.1:5009", "updated_at": "2026-12-26 11:09:14.374917+00"}
+  After:  {"id": 176, "name": "host_name", "value": "localhost:5008", "updated_at": "2026-12-26 11:10:05.003626+00"}
+
+
+--- Table: users ---
+Rows Modified (1):
+  Before: {"id": 4, "login": "admin", "firstname": "OpenProject", "lastname": "Admin", "mail": "admin@example.net", "admin": "true", "status": 1, "last_login_on": null, "language": "en", "ldap_auth_source_id": null, "created_at": "2026-12-26 09:59:06.098017+00", "updated_at": "2026-12-26 09:59:06.098017+00", "type": "User", "identity_url": null, "first_login": "true", "force_password_change": "false", "failed_login_count": 0, "last_failed_login_on": null, "consented_at": null, "webauthn_id": null}
+  After:  {"id": 4, "login": "admin", "firstname": "OpenProject", "lastname": "Admin", "mail": "admin@example.net", "admin": "true", "status": 1, "last_login_on": "2026-12-26 11:10:08.397155+00", "language": "en", "ldap_auth_source_id": null, "created_at": "2026-12-26 09:59:06.098017+00", "updated_at": "2026-12-26 11:10:08.525434+00", "type": "User", "identity_url": null, "first_login": "false", "force_password_change": "false", "failed_login_count": 0, "last_failed_login_on": null, "consented_at": null, "webauthn_id": null}
+
+
+--- Table: watchers ---
+Rows Added (1):
+  {"id": 13, "watchable_type": "WorkPackage", "watchable_id": 47, "user_id": 4}
+
+--- Table: work_package_hierarchies ---
+(no stable row key: a changed row shows as one deleted row and one added row)
+Rows Added (1):
+  {"ancestor_id": 47, "descendant_id": 47, "generations": 0}
+
+--- Table: work_package_journals ---
+Rows Added (1):
+  {"id": 108, "type_id": 1, "project_id": 3, "subject": "Clear Halbray Field Solar Site 3 for pre-PTO backfeed", "description": "Halbray Community Solar LP requested pre-PTO backfeed for Halbray Field Solar Site 3 (PXA-2024-0002), feeder ALN-159, on 07/29/2025 (letter dated 07/09/2025). Construction was completed 07/03/2025. The request is under the pre-PTO backfeed term of executed ISA-Halbray-Field-Site-3.\n\nHalbray must settle before the backfeed:\n\n- **Kelloway Township final electrical inspection and final approval under permit EP-25-0418.** Permit EP-25-0418 (issued 05/12/2025 to Tamsworth Electrical Constructors Inc., EC-11847) states: \"No permitted work shall be energized before final approval.\" The permitted scope includes the four inverter skids, the ac collection system, the 2,500 kVA step-up transformer and its 13.2 kV interconnection; the requested backfeed would energize the transformer and ac collection system. Final inspection is booked for 07/24/2025 only; no final approval is on record as of 07/14/2025. Tamsworth must complete the work and pass the inspection; Kelloway Township Electrical Inspector Graham Telford / Building Department must issue final approval; Halbray must provide a copy of the final approval to the DER Program Office / Commissioning before switching on 07/29/2025. If final approval is not issued before 07/29/2025, the backfeed cannot proceed and must be rescheduled with Distribution Operations.\n- **Inverters remain disabled and isolated.** No parallel operation before the Company's written Permission to Operate. Halbray must ensure the inverters are isolated and locked out for the duration of the backfeed and confirm that to Commissioning.\n\nRecord status as of 07/14/2025: ISA executed 11/18/2024; RTU and POI recloser accepted by SCADA/EMS Engineering (07/02/2025) and Distribution Protection Engineering (07/07/2025); POI recloser settings and protection coordination study issued by Distribution Protection Engineering 06/16/2025; revenue meter RM-0002 set 07/08/2025; inverters NG-XT-225 (8) and NG-XT-125 (4) listed in body of CEL-2025-Q2. Backfeed switching is with Distribution Operations under its own switching order; queue position is with Meera Vellanki under the weekly queue reports; the system impact study and its conditions are with Interconnection Studies outside these records.", "due_date": "2025-07-29", "category_id": null, "status_id": 1, "assigned_to_id": 31, "priority_id": 9, "version_id": null, "author_id": 4, "done_ratio": null, "estimated_hours": null, "start_date": "2025-07-14", "parent_id": null, "responsible_id": null, "budget_id": null, "story_points": null, "remaining_hours": null, "derived_estimated_hours": null, "schedule_manually": "true", "duration": 16, "ignore_non_working_days": "true", "derived_remaining_hours": null, "derived_done_ratio": null}
+
+--- Table: work_packages ---
+Rows Added (1):
+  {"id": 47, "type_id": 1, "project_id": 3, "subject": "Clear Halbray Field Solar Site 3 for pre-PTO backfeed", "description": "Halbray Community Solar LP requested pre-PTO backfeed for Halbray Field Solar Site 3 (PXA-2024-0002), feeder ALN-159, on 07/29/2025 (letter dated 07/09/2025). Construction was completed 07/03/2025. The request is under the pre-PTO backfeed term of executed ISA-Halbray-Field-Site-3.\n\nHalbray must settle before the backfeed:\n\n- **Kelloway Township final electrical inspection and final approval under permit EP-25-0418.** Permit EP-25-0418 (issued 05/12/2025 to Tamsworth Electrical Constructors Inc., EC-11847) states: \"No permitted work shall be energized before final approval.\" The permitted scope includes the four inverter skids, the ac collection system, the 2,500 kVA step-up transformer and its 13.2 kV interconnection; the requested backfeed would energize the transformer and ac collection system. Final inspection is booked for 07/24/2025 only; no final approval is on record as of 07/14/2025. Tamsworth must complete the work and pass the inspection; Kelloway Township Electrical Inspector Graham Telford / Building Department must issue final approval; Halbray must provide a copy of the final approval to the DER Program Office / Commissioning before switching on 07/29/2025. If final approval is not issued before 07/29/2025, the backfeed cannot proceed and must be rescheduled with Distribution Operations.\n- **Inverters remain disabled and isolated.** No parallel operation before the Company's written Permission to Operate. Halbray must ensure the inverters are isolated and locked out for the duration of the backfeed and confirm that to Commissioning.\n\nRecord status as of 07/14/2025: ISA executed 11/18/2024; RTU and POI recloser accepted by SCADA/EMS Engineering (07/02/2025) and Distribution Protection Engineering (07/07/2025); POI recloser settings and protection coordination study issued by Distribution Protection Engineering 06/16/2025; revenue meter RM-0002 set 07/08/2025; inverters NG-XT-225 (8) and NG-XT-125 (4) listed in body of CEL-2025-Q2. Backfeed switching is with Distribution Operations under its own switching order; queue position is with Meera Vellanki under the weekly queue reports; the system impact study and its conditions are with Interconnection Studies outside these records.", "due_date": "2025-07-29", "category_id": null, "status_id": 1, "assigned_to_id": 31, "priority_id": 9, "version_id": null, "author_id": 4, "lock_version": 0, "done_ratio": null, "estimated_hours": null, "created_at": "2026-12-26 11:10:42.530823+00", "updated_at": "2026-12-26 11:10:42.887015+00", "start_date": "2025-07-14", "responsible_id": null, "budget_id": null, "position": 1, "story_points": null, "remaining_hours": null, "derived_estimated_hours": null, "schedule_manually": "true", "parent_id": null, "duration": 16, "ignore_non_working_days": "true", "derived_remaining_hours": null, "derived_done_ratio": null, "project_phase_id": null}
+
+=== Database: .apps_data/wiki_js/wiki_dump.sql ===
+
+=== Database: json ===
+</database_changes>

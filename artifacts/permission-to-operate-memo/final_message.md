@@ -1,0 +1,11 @@
+Delivered:
+
+- **Memo:** `/filesystem/Corwyn_PTO_Memo.docx` — Word memorandum to Lena Kovalchuk, signed for the DER Program Office reviewing engineer (P.E.), dated 07/14/2025.
+  - **Determination:** PTO cannot issue on 08/04/2025 on the record as it stands.
+  - **Record bar:** The customer-provided RTU station service is fed from the PV side of the POI (SWBD-PV → TX-1 → PP-1 → UPS), so with the POI recloser open before PTO the RTU is on UPS battery only. The 1.5 kVA Corvane OL-1500R UPS cannot bridge from the 07/08/2025 witness test to 08/04/2025 and does not meet TCS-02 §3.4’s four-hour minimum on the recorded loads. The 07/08/2025 SOC live-telemetry confirmation was during the witness test with the POI recloser closed, not at the moment PTO is issued under TCS-02 §5.
+  - **Required:** Corwyn Realty Partners must provide a continuous non-PV/utility-side station-service feed and a UPS/battery meeting TCS-02 §3.4 for the actual connected loads; SCADA/EMS Engineering verifies the revised design; Lena Kovalchuk confirms live telemetry at the SOC at the moment of PTO. The work can be done before 08/04/2025 if Corwyn acts promptly; otherwise PTO must be held.
+  - **Other record items:** ISA, AHJ final approval (WEP-25-0317), witness test/CEL disposition (WT-0629-01; VX-140C on CEL-2025-Q2 row 18), aggregation, payment, equipment allocation, and standards-conflict checks are satisfied or no-bar. The four matters under separate review are expressly excluded.
+
+- **OpenProject work package:** **ID 47** in the **DER Program Backlog Review** project (project ID 3), titled “Corwyn Office Complex PV (PXA-2023-0629) — PTO determination for 08/04/2025,” status In progress, priority High, assignee S. Rennick, start 07/14/2025, due 08/04/2025. The description records the determination, the station-service/live-telemetry blocker, and the required actions by Corwyn Realty Partners, SCADA/EMS Engineering, and Lena Kovalchuk.
+
+**Assumption / ambiguity noted in the memo:** Corwyn’s record contains no site-specific UPS load breakdown. The runtime finding uses the Corvane OL-1500R data sheet and the only recorded load breakdown in the file for the utility RTU enclosure (PC-RTU-01, a different site using the same UPS and YOT-8963 RTU family); the memo requires Corwyn to submit a site-specific load/runtime calculation demonstrating compliance.
